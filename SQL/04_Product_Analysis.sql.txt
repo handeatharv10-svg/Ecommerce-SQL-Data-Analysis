@@ -1,0 +1,32 @@
+
+-- =========================================
+-- Project: eCommerce SQL Data Analysis
+-- Step 4: Product Analysis
+-- Database: Oracle
+-- =========================================
+
+-- Query 1: Find products ordered more than twice
+
+SELECT
+    products.product_name,
+    COUNT(orders.order_id) AS total_orders,
+    SUM(products.price) AS total_revenue
+FROM products
+JOIN orders
+    ON products.product_id = orders.product_id
+GROUP BY
+    products.product_id,
+    products.product_name
+HAVING COUNT(orders.order_id) > 2;
+
+
+-- Query 2: Calculate average product price
+-- for each category
+
+SELECT
+    category,
+    AVG(price) AS average_price
+FROM products
+GROUP BY category
+ORDER BY category;
+

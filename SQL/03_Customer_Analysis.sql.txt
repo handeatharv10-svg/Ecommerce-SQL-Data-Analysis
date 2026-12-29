@@ -1,0 +1,38 @@
+
+-- =========================================
+-- Project: eCommerce SQL Data Analysis
+-- Step 3: Customer Analysis
+-- Database: Oracle
+-- =========================================
+
+-- Query 1: Find customers with more than 2 orders
+
+SELECT
+    customers.customer_id,
+    customers.name,
+    COUNT(orders.order_id) AS total_orders
+FROM customers
+JOIN orders
+    ON customers.customer_id = orders.customer_id
+GROUP BY
+    customers.customer_id,
+    customers.name
+HAVING COUNT(orders.order_id) > 2;
+
+
+-- Query 2: Calculate total spending and total orders
+-- for every customer who made purchases
+
+SELECT
+    customers.name,
+    SUM(products.price) AS total_spent,
+    COUNT(orders.order_id) AS total_orders
+FROM customers
+JOIN orders
+    ON customers.customer_id = orders.customer_id
+JOIN products
+    ON orders.product_id = products.product_id
+GROUP BY
+    customers.customer_id,
+    customers.name
+ORDER BY total_spent DESC;
